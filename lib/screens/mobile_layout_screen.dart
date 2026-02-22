@@ -12,7 +12,7 @@ import 'package:wechat/features/status/screens/confirm_status_screen.dart';
 import 'package:wechat/features/status/screens/status_screen.dart';
 
 class MobileLayoutScreen extends ConsumerStatefulWidget {
-  const MobileLayoutScreen({Key? key}) : super(key: key);
+  const MobileLayoutScreen({super.key});
 
   @override
   ConsumerState<MobileLayoutScreen> createState() => _MobileLayoutScreenState();
@@ -65,6 +65,9 @@ class _MobileLayoutScreenState extends ConsumerState<MobileLayoutScreen>
       case AppLifecycleState.paused:
         ref.read(authControllerProvider).setUserState(false);
         break;
+      case AppLifecycleState.hidden:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 

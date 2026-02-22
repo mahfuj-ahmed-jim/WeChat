@@ -42,7 +42,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
               userList: ref.read(selectedGroupContacts));
 
       // coming bakc to the original state
-      ref.read(selectedGroupContacts.state).update((state) => []);
+      ref.read(selectedGroupContacts.notifier).update((state) => []);
 
       Navigator.pop(context);
       Navigator.pushNamed(

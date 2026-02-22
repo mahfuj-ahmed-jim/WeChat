@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 class VideoPlayer extends StatefulWidget {
   final String videoUrl;
   const VideoPlayer({
-    Key? key,
+    super.key,
     required this.videoUrl,
-  }) : super(key: key);
+  });
 
   @override
   State<VideoPlayer> createState() => _VideoPlayerState();

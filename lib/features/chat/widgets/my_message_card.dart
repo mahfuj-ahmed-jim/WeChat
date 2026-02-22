@@ -10,7 +10,7 @@ class MyMessageCard extends StatelessWidget {
   final String message;
   final String date;
   final MessageEnum type;
-  final VoidCallback onLeftSwipe;
+  final GestureDragUpdateCallback? onLeftSwipe;
   final String repliedText;
   final String repliedTo;
   final MessageEnum repliedMessageType;

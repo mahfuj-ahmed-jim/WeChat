@@ -18,11 +18,11 @@ class BottomChatField extends ConsumerStatefulWidget {
   final String recieverUserId;
   final bool isGroupChat;
   const BottomChatField({
-    Key? key,
+    super.key,
     required this.name,
     required this.recieverUserId,
     required this.isGroupChat,
-  }) : super(key: key);
+  });
 
   @override
   ConsumerState<BottomChatField> createState() => _BottomChatFieldState();
@@ -54,7 +54,7 @@ class _BottomChatFieldState extends ConsumerState<BottomChatField> {
   }
 
   void turnOffReply(WidgetRef ref) {
-    ref.read(messageReplyProvider.state).update((state) => null);
+    ref.read(messageReplyProvider.notifier).update((state) => null);
   }
 
   void sendTextMessage() async {

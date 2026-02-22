@@ -8,7 +8,7 @@ import 'package:wechat/features/chat/screens/mobile_chat_screen.dart';
 import 'package:wechat/models/chat_contact_model.dart';
 
 class ConversationList extends ConsumerWidget {
-  const ConversationList({Key? key}) : super(key: key);
+  const ConversationList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

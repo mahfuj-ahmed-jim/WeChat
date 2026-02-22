@@ -4,7 +4,7 @@ import 'package:wechat/common/widgets/custom_button.dart';
 import 'package:wechat/features/auth/screens/login_screen.dart';
 
 class LandingScreen extends StatelessWidget {
-  const LandingScreen({Key? key}) : super(key: key);
+  const LandingScreen({super.key});
 
   void navigateToLoginScreen(BuildContext context) {
     Navigator.pushNamed(context, LoginScreen.routeName);

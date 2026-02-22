@@ -22,11 +22,11 @@ class ChatList extends ConsumerStatefulWidget {
   final String recieverUserId;
   final bool isGroupChat;
   const ChatList({
-    Key? key,
+    super.key,
     required this.receiverName,
     required this.recieverUserId,
     required this.isGroupChat,
-  }) : super(key: key);
+  });
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ChatListState();
@@ -46,7 +46,7 @@ class _ChatListState extends ConsumerState<ChatList> {
 
   void onMessageSwipe(String message, bool isMe, MessageEnum type) {
     ref
-        .read(messageReplyProvider.state)
+        .read(messageReplyProvider.notifier)
         .update((state) => MessageReply(message, isMe, type));
   }
 
@@ -160,7 +160,7 @@ class _ChatListState extends ConsumerState<ChatList> {
                         onLeftSwipe: (() => onMessageSwipe(
                             messageList[index].text,
                             true,
-                            messageList[index].type))),
+                            messageList[index].type)) as GestureDragUpdateCallback),
                   );
                 }
                 return Padding(
@@ -190,7 +190,7 @@ class _ChatListState extends ConsumerState<ChatList> {
                       onRightSwipe: (() => onMessageSwipe(
                           messageList[index].text,
                           false,
-                          messageList[index].type)),
+                          messageList[index].type)) as GestureDragUpdateCallback?,
                       isGroup: widget.isGroupChat),
                 );
               },

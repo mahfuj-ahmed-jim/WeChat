@@ -25,7 +25,7 @@ final chatRepositoryProvider = Provider(
 class ChatRepository {
   final FirebaseFirestore firestore;
   final FirebaseAuth auth;
-  final ProviderRef ref;
+  final Ref ref;
   ChatRepository(
       {required this.firestore, required this.auth, required this.ref});
 
@@ -375,7 +375,7 @@ class ChatRepository {
       required File file,
       required String recieverUserId,
       required UserModel senderUserData,
-      required ProviderRef ref,
+      required Ref ref,
       required MessageEnum messageEnum,
       required bool isGroupChat,
       required MessageReply? messageReply}) async {

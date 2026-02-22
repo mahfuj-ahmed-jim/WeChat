@@ -17,7 +17,7 @@ final userDataAuthProvider = FutureProvider((ref) {
 
 class AuthController {
   final AuthRepository authRepository;
-  final ProviderRef ref;
+  final Ref ref;
   AuthController({
     required this.authRepository,
     required this.ref,

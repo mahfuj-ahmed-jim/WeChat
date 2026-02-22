@@ -7,7 +7,7 @@ import 'package:wechat/features/chat/widgets/display_message.dart';
 
 class SenderMessageCard extends StatelessWidget {
   const SenderMessageCard(
-      {Key? key,
+      {super.key,
       required this.name,
       required this.message,
       required this.date,
@@ -18,13 +18,12 @@ class SenderMessageCard extends StatelessWidget {
       required this.previousMessage,
       required this.onRightSwipe,
       required this.nextMessage,
-      required this.isGroup})
-      : super(key: key);
+      required this.isGroup});
   final String name;
   final String message;
   final String date;
   final MessageEnum type;
-  final VoidCallback onRightSwipe;
+  final GestureDragUpdateCallback? onRightSwipe;
   final String repliedText;
   final String repliedTo;
   final MessageEnum repliedMessageType;

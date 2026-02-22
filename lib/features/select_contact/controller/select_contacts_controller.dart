@@ -25,7 +25,7 @@ final unselectContactControllerProvider = FutureProvider(((ref) {
 }));
 
 class SelectContactController {
-  final ProviderRef ref;
+  final Ref ref;
   final SelectContactRepository selectContactRepository;
   SelectContactController({
     required this.ref,

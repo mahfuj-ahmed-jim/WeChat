@@ -15,12 +15,12 @@ class MobileChatScreen extends ConsumerWidget {
   final bool isGroupChat;
   final String profilePic;
   const MobileChatScreen({
-    Key? key,
+    super.key,
     required this.name,
     required this.uid,
     required this.isGroupChat,
     required this.profilePic,
-  }) : super(key: key);
+  });
 
   void makeCall(WidgetRef ref, BuildContext context) {
     /*ref.read(callControllerProvider).makeCall(
