@@ -50,7 +50,7 @@ class _StoryViewScreenState extends ConsumerState<StoryViewScreen> {
         stories.add(StoryItem.pageImage(
           url: widget.statuses.statusList[i].url,
           controller: storyController,
-          caption: widget.statuses.statusList[i].caption,
+          caption: Text(widget.statuses.statusList[i].caption),
         ));
       } else if (widget.statuses.statusList[i].type == MessageEnum.text) {
         stories.add(StoryItem.text(
@@ -59,7 +59,7 @@ class _StoryViewScreenState extends ConsumerState<StoryViewScreen> {
       } else if (widget.statuses.statusList[i].type == MessageEnum.video) {
         stories.add(StoryItem.pageVideo(
           widget.statuses.statusList[i].url,
-          caption: widget.statuses.statusList[i].caption,
+          caption: Text(widget.statuses.statusList[i].caption),
           controller: storyController));
       }
     }
@@ -85,8 +85,8 @@ class _StoryViewScreenState extends ConsumerState<StoryViewScreen> {
                     }
                   },
                   onComplete: () => Navigator.pop(context),
-                  onStoryShow: (value) {
-                    int position = stories.indexOf(value);
+                  onStoryShow: (value, index) {
+                    int position = index;
                     position != 0 ? isBuild = true : null;
                     if (isBuild) {
                       setState(() {

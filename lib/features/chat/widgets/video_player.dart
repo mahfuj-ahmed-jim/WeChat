@@ -1,38 +1,40 @@
-import 'package:cached_video_player/cached_video_player.dart';
+import 'package:cached_video_player_plus/cached_video_player_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart' as video_player;
 
 class VideoPlayer extends StatefulWidget {
   final String videoUrl;
   const VideoPlayer({
-    super.key,
+    Key? key,
     required this.videoUrl,
-  });
+  }) : super(key: key);
 
   @override
   State<VideoPlayer> createState() => _VideoPlayerState();
 }
 
 class _VideoPlayerState extends State<VideoPlayer> {
-  late CachedVideoPlayerController videoPlayerController;
+  late CachedVideoPlayerPlus videoPlayerPlus;
   bool isPlay = false;
   double aspectRatio = 16 / 9;
 
   @override
   void initState() {
     super.initState();
-    videoPlayerController = CachedVideoPlayerController.network(widget.videoUrl)
-      ..initialize().then((value) {
-        videoPlayerController.setVolume(1);
-        setState(() {
-          aspectRatio = videoPlayerController.value.size.aspectRatio;
-        });
+    videoPlayerPlus =
+        CachedVideoPlayerPlus.networkUrl(Uri.parse(widget.videoUrl));
+    videoPlayerPlus.initialize().then((value) {
+      videoPlayerPlus.controller.setVolume(1);
+      setState(() {
+        aspectRatio = videoPlayerPlus.controller.value.aspectRatio;
       });
+    });
   }
 
   @override
   void dispose() {
     super.dispose();
-    videoPlayerController.dispose();
+    videoPlayerPlus.dispose();
   }
 
   @override
@@ -43,16 +45,16 @@ class _VideoPlayerState extends State<VideoPlayer> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: CachedVideoPlayer(videoPlayerController)
+            child: video_player.VideoPlayer(videoPlayerPlus.controller)
           ),
           Align(
             alignment: Alignment.center,
             child: IconButton(
               onPressed: () {
                 if (isPlay) {
-                  videoPlayerController.pause();
+                  videoPlayerPlus.controller.pause();
                 } else {
-                  videoPlayerController.play();
+                  videoPlayerPlus.controller.play();
                 }
                 setState(() {
                   isPlay = !isPlay;

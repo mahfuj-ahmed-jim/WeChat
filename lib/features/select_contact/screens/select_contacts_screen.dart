@@ -73,7 +73,8 @@ class SelectContactsScreen extends ConsumerWidget {
                                                 left: 8.0),
                                             child: Text(
                                               unselectContactList[index]
-                                                  .displayName,
+                                                      .displayName ??
+                                                  '',
                                               maxLines: 1,
                                               style: TextStyle(
                                                   color: Colors.grey[350],

@@ -23,7 +23,7 @@ class SenderMessageCard extends StatelessWidget {
   final String message;
   final String date;
   final MessageEnum type;
-  final GestureDragUpdateCallback? onRightSwipe;
+  final VoidCallback onRightSwipe;
   final String repliedText;
   final String repliedTo;
   final MessageEnum repliedMessageType;
@@ -88,7 +88,7 @@ class SenderMessageCard extends StatelessWidget {
             ),
           ],
           SwipeTo(
-            onRightSwipe: onRightSwipe,
+            onRightSwipe: (_) => onRightSwipe(),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,

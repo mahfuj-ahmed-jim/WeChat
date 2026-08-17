@@ -157,10 +157,10 @@ class _ChatListState extends ConsumerState<ChatList> {
                         repliedText: messageList[index].repliedMessage,
                         repliedMessageType:
                             messageList[index].repliedMessageType,
-                        onLeftSwipe: (() => onMessageSwipe(
+                        onLeftSwipe: () => onMessageSwipe(
                             messageList[index].text,
                             true,
-                            messageList[index].type)) as GestureDragUpdateCallback),
+                            messageList[index].type)),
                   );
                 }
                 return Padding(
@@ -187,10 +187,10 @@ class _ChatListState extends ConsumerState<ChatList> {
                                   messageList[index].senderId
                           ? true
                           : false,
-                      onRightSwipe: (() => onMessageSwipe(
+                      onRightSwipe: () => onMessageSwipe(
                           messageList[index].text,
                           false,
-                          messageList[index].type)) as GestureDragUpdateCallback?,
+                          messageList[index].type),
                       isGroup: widget.isGroupChat),
                 );
               },
