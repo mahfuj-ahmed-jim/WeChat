@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wechat/common/utils/colors.dart';
 import 'package:wechat/features/chat/screens/mobile_chat_screen.dart';
 import 'package:wechat/models/user_model.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 final selectedGroupContacts = StateProvider<List<UserModel>>((ref) => []);
 
@@ -40,7 +41,7 @@ class _SelectedContactState extends ConsumerState<SelectedContact> {
     }
     setState(() {});
     ref
-        .read(selectedGroupContacts.state)
+        .read(selectedGroupContacts.notifier)
         .update((state) => [...state, userModel]);
   }
 

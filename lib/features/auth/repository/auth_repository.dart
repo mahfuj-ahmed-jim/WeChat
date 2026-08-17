@@ -99,7 +99,7 @@ class AuthRepository {
     required String name,
     required String status,
     required File? profilePic,
-    required ProviderRef ref,
+    required Ref ref,
     required BuildContext context,
   }) async {
     try {

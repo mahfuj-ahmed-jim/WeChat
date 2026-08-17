@@ -94,7 +94,7 @@ class MyMessageCard extends StatelessWidget {
             )
           ],
           SwipeTo(
-            onLeftSwipe: onLeftSwipe,
+            onLeftSwipe: (_) => onLeftSwipe(),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.center,

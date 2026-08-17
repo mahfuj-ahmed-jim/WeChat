@@ -7,9 +7,9 @@ class OTPScreen extends ConsumerWidget {
   static const String routeName = '/otp-screen';
   final String verificationId;
   const OTPScreen({
-    Key? key,
+    super.key,
     required this.verificationId,
-  }) : super(key: key);
+  });
 
   void verifyOTP(WidgetRef ref, BuildContext context, String userOTP) {
     ref.read(authControllerProvider).verifyOTP(

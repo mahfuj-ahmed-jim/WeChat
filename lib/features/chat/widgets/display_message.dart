@@ -12,11 +12,11 @@ class DisplayMessage extends StatefulWidget {
   final isReply;
 
   const DisplayMessage({
-    Key? key,
+    super.key,
     required this.message,
     required this.type, 
     required this.isReply,
-  }) : super(key: key);
+  });
 
   @override
   State<DisplayMessage> createState() => _DisplayMessageState();

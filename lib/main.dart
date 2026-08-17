@@ -24,7 +24,7 @@ void main() async {
 }
 
 class MyApp extends ConsumerWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +34,7 @@ class MyApp extends ConsumerWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: backgroundColor,
         appBarTheme: const AppBarTheme(
-          color: appBarColor,
+          backgroundColor: appBarColor,
         ),
       ),
       onGenerateRoute: (settings) => generateRoute(settings),

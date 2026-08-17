@@ -8,7 +8,7 @@ import 'package:wechat/features/select_contact/widget/selected_contacts.dart';
 
 class SelectContactsScreen extends ConsumerWidget {
   static const String routeName = '/select-contact';
-  const SelectContactsScreen({Key? key}) : super(key: key);
+  const SelectContactsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,7 +73,8 @@ class SelectContactsScreen extends ConsumerWidget {
                                                 left: 8.0),
                                             child: Text(
                                               unselectContactList[index]
-                                                  .displayName,
+                                                      .displayName ??
+                                                  '',
                                               maxLines: 1,
                                               style: TextStyle(
                                                   color: Colors.grey[350],

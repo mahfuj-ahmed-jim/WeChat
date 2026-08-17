@@ -6,10 +6,10 @@ import 'package:wechat/features/chat/widgets/display_message.dart';
 
 class MessageReplyPreview extends ConsumerWidget {
   final String name;
-  const MessageReplyPreview(this.name, {Key? key}) : super(key: key);
+  const MessageReplyPreview(this.name, {super.key});
 
   void cancelReply(WidgetRef ref) {
-    ref.read(messageReplyProvider.state).update((state) => null);
+    ref.read(messageReplyProvider.notifier).update((state) => null);
   }
 
   @override
